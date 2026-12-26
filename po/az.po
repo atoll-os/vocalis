@@ -1,0 +1,352 @@
+# Azerbaijani translation for vocalis.
+# Copyright (C) 2026 vocalis's COPYRIGHT HOLDER
+# This file is distributed under the same license as the vocalis package.
+# Ramal Rahimov <jhonaluman@gmail.com>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: vocalis main\n"
+"Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/vocalis/issues/\n"
+"POT-Creation-Date: 2025-03-15 23:19+0000\n"
+"PO-Revision-Date: 2026-12-26 04:00+0300\n"
+"Last-Translator: Ramal Rahimov <jhonaluman@gmail.com>\n"
+"Language-Team: Azerbaijan Linux Community <https://azelinux.com>\n"
+"Language: az\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: data/app.drey.Vocalis.desktop.in.in:3
+#: data/app.drey.Vocalis.metainfo.xml.in.in:5 data/ui/window.ui:10
+#: src/application.ts:50 src/application.ts:167
+msgid "Vocalis"
+msgstr "Vocalis"
+
+#: data/app.drey.Vocalis.desktop.in.in:4
+msgid "Record sound via the microphone and play it back"
+msgstr "Mikrofonla səs yazın və onu oxudun"
+
+#. Translators: Search terms to find this application. Do NOT translate or
+#. localize the semicolons! The list MUST also end with a semicolon!
+#: data/app.drey.Vocalis.desktop.in.in:9
+msgid "Audio;Application;Record;Sound Recorder;"
+msgstr "Audio;Tətbiq;Yazı;Səs yazıcısı;Application;Record;Sound Recorder;"
+
+#: data/app.drey.Vocalis.metainfo.xml.in.in:6
+msgid "Take notes with your voice"
+msgstr "Səsinizlə qeydlər götürün"
+
+#: data/app.drey.Vocalis.metainfo.xml.in.in:10
+msgid ""
+"Vocalis provides a simple and modern interface that provides a straight-"
+"forward way to record and play voice memos."
+msgstr ""
+"Vocalis səsli qeydləri yazmaq və oxutmaq üçün sadə və müasir interfeys "
+"təqdim edir."
+
+#: data/app.drey.Vocalis.metainfo.xml.in.in:14
+msgid ""
+"Vocalis automatically handles the saving process so that you do not need to "
+"worry about accidentally discarding the previous recording."
+msgstr ""
+"Vocalis saxlama prosesini avtomatik idarə edir ki, əvvəlki yazını təsadüfən "
+"itirməkdən narahat olmayasınız."
+
+#: data/app.drey.Vocalis.metainfo.xml.in.in:18
+msgid "Supported audio formats:"
+msgstr "Dəstəklənən audio formatları:"
+
+#: data/app.drey.Vocalis.metainfo.xml.in.in:20
+msgid "Opus, FLAC, MP3 and MOV"
+msgstr "Opus, FLAC, MP3 və MOV"
+
+#: data/app.drey.Vocalis.metainfo.xml.in.in:41
+msgid "Christopher Davis"
+msgstr "Christopher Davis"
+
+#: data/app.drey.Vocalis.gschema.xml.in:15
+msgid "Window size"
+msgstr "Pəncərə ölçüsü"
+
+#: data/app.drey.Vocalis.gschema.xml.in:16
+msgid "Window size (width and height)."
+msgstr "Pəncərə ölçüsü (en və hündürlük)."
+
+#: data/app.drey.Vocalis.gschema.xml.in:20
+msgid "Window position"
+msgstr "Pəncərə mövqeyi"
+
+#: data/app.drey.Vocalis.gschema.xml.in:21
+msgid "Window position (x and y)."
+msgstr "Pəncərə mövqeyi (x və y)."
+
+#: data/app.drey.Vocalis.gschema.xml.in:25
+msgid "Maps media types to audio encoder preset names."
+msgstr ""
+"Media növlərini audio kodlayıcının hazır tənzimləmələrinin adları ilə "
+"uyğunlaşdırır."
+
+#: data/app.drey.Vocalis.gschema.xml.in:26
+msgid ""
+"Maps media types to audio encoder preset names. If there is no mapping set, "
+"the default encoder settings will be used."
+msgstr ""
+"Media növlərini audio kodlayıcının hazır tənzimləmələrinin adları ilə "
+"uyğunlaşdırır. Uyğunluq təyin edilməyibsə, kodlayıcının standart "
+"tənzimləmələri istifadə olunacaq."
+
+#: data/app.drey.Vocalis.gschema.xml.in:30
+msgid "Available channels"
+msgstr "Mövcud kanallar"
+
+#: data/app.drey.Vocalis.gschema.xml.in:31
+msgid ""
+"Maps available channels. If there is not no mapping set, stereo channel will"
+" be used by default."
+msgstr ""
+"Mövcud kanalları uyğunlaşdırır. Uyğunluq təyin edilməyibsə, standart olaraq "
+"stereo kanal istifadə olunacaq."
+
+#: data/ui/help-overlay.ui:11
+msgctxt "shortcut window"
+msgid "General"
+msgstr "Ümumi"
+
+#: data/ui/help-overlay.ui:15
+msgctxt "shortcut window"
+msgid "Record"
+msgstr "Yaz"
+
+#: data/ui/help-overlay.ui:21
+msgctxt "shortcut window"
+msgid "Stop Recording"
+msgstr "Yazmanı dayandır"
+
+#: data/ui/help-overlay.ui:27
+msgctxt "shortcut window"
+msgid "Play / Pause / Resume"
+msgstr "Oxut/Fasilə ver/Davam et"
+
+#: data/ui/help-overlay.ui:34
+msgctxt "shortcut window"
+msgid "Delete"
+msgstr "Sil"
+
+#: data/ui/help-overlay.ui:40
+msgctxt "shortcut window"
+msgid "Open Main Menu"
+msgstr "Əsas menyunu aç"
+
+#: data/ui/help-overlay.ui:46
+msgctxt "shortcut window"
+msgid "Keyboard Shortcuts"
+msgstr "Klaviatura qısayolları"
+
+#: data/ui/help-overlay.ui:52
+msgctxt "shortcut window"
+msgid "Quit"
+msgstr "Çıx"
+
+#: data/ui/help-overlay.ui:59
+msgctxt "shortcut window"
+msgid "Recording"
+msgstr "Yazı"
+
+#: data/ui/help-overlay.ui:63
+msgctxt "shortcut window"
+msgid "Seek Backward"
+msgstr "Geri keç"
+
+#: data/ui/help-overlay.ui:69
+msgctxt "shortcut window"
+msgid "Seek Forward"
+msgstr "İrəli keç"
+
+#: data/ui/help-overlay.ui:75
+msgctxt "shortcut window"
+msgid "Rename"
+msgstr "Adını dəyiş"
+
+#: data/ui/help-overlay.ui:81
+msgctxt "shortcut window"
+msgid "Export"
+msgstr "İxrac et"
+
+#: data/ui/recorder.ui:50
+msgid "Resume Recording"
+msgstr "Yazmanı davam etdir"
+
+#: data/ui/recorder.ui:68
+msgid "Pause Recording"
+msgstr "Yazmaya fasilə ver"
+
+#: data/ui/recorder.ui:85
+msgid "Stop Recording"
+msgstr "Yazmanı dayandır"
+
+#: data/ui/recorder.ui:105
+msgid "Delete Recording"
+msgstr "Yazını sil"
+
+#: data/ui/row.ui:109
+msgid "Delete"
+msgstr "Sil"
+
+#: data/ui/row.ui:129
+msgid "Seek 10s Backward"
+msgstr "10 saniyə geri keç"
+
+#: data/ui/row.ui:147
+msgid "Play"
+msgstr "Başlat"
+
+#: data/ui/row.ui:171
+msgid "Pause"
+msgstr "Fasilə ver"
+
+#: data/ui/row.ui:194
+msgid "Seek 10s Forward"
+msgstr "10 saniyə irəli keç"
+
+#: data/ui/row.ui:221 data/ui/row.ui:298
+msgid "Export"
+msgstr "İxrac et"
+
+#: data/ui/row.ui:234 data/ui/row.ui:294
+msgid "Rename"
+msgstr "Adını dəyiş"
+
+#: data/ui/row.ui:268
+msgid "Save"
+msgstr "Saxla"
+
+#: data/ui/window.ui:24
+msgid "Record"
+msgstr "Yaz"
+
+#: data/ui/window.ui:37
+msgid "Main Menu"
+msgstr "Əsas menyu"
+
+#: data/ui/window.ui:56
+msgid "Add Recordings"
+msgstr "Yazılar əlavə edin"
+
+#: data/ui/window.ui:57
+msgid "Use the <b>Record</b> button to make sound recordings"
+msgstr "Səs yazmaq üçün <b>Yaz</b> düyməsindən istifadə edin"
+
+#: data/ui/window.ui:93
+msgid "Preferred Format"
+msgstr "Üstünlük verilən format"
+
+#: data/ui/window.ui:95
+msgid "Vorbis"
+msgstr "Vorbis"
+
+#: data/ui/window.ui:100
+msgid "Opus"
+msgstr "Opus"
+
+#: data/ui/window.ui:105
+msgid "FLAC"
+msgstr "FLAC"
+
+#: data/ui/window.ui:110
+msgid "MP3"
+msgstr "MP3"
+
+#: data/ui/window.ui:116
+msgid "Audio Channel"
+msgstr "Audio kanalı"
+
+#: data/ui/window.ui:118
+msgid "Stereo"
+msgstr "Stereo"
+
+#: data/ui/window.ui:123
+msgid "Mono"
+msgstr "Mono"
+
+#: data/ui/window.ui:130
+msgid "_Keyboard Shortcuts"
+msgstr "_Klaviatura qısayolları"
+
+#: data/ui/window.ui:135
+msgid "About Vocalis"
+msgstr "Vocalis haqqında"
+
+#. Translators: Replace "translator-credits" with your names, one name per
+#. line
+#: src/application.ts:184
+msgid "translator-credits"
+msgstr "Ramal Rahimov <jhonaluman@gmail.com>"
+
+#: src/recorder.ts:161
+#, javascript-format
+msgid "Recording %d"
+msgstr "Yazı %d"
+
+#: src/recorderWidget.ts:141
+msgid "Delete Recording?"
+msgstr "Yazı silinsin?"
+
+#: src/recorderWidget.ts:142
+msgid "This recording will not be saved."
+msgstr "Bu yazı saxlanılmayacaq."
+
+#: src/recorderWidget.ts:145
+msgid "_Resume"
+msgstr "_Davam et"
+
+#: src/recorderWidget.ts:146
+msgid "_Delete"
+msgstr "_Sil"
+
+#: src/row.ts:139
+msgid "Export Recording"
+msgstr "Yazını ixrac et"
+
+#: src/row.ts:142
+msgid "_Export"
+msgstr "İ_xrac et"
+
+#: src/row.ts:143
+msgid "_Cancel"
+msgstr "İ_mtina et"
+
+#. The fallback here should never be seen, but we want it here
+#. for type safety purposes
+#: src/utils.ts:50
+msgid "Less than a day ago"
+msgstr "Bir gündən az əvvəl"
+
+#: src/utils.ts:52
+msgid "Yesterday"
+msgstr "Dünən"
+
+#: src/utils.ts:57
+msgid "Last week"
+msgstr "Keçən həftə"
+
+#: src/utils.ts:63
+msgid "Last month"
+msgstr "Keçən ay"
+
+#: src/utils.ts:69
+msgid "Last year"
+msgstr "Keçən il"
+
+#: src/window.ts:114
+#, javascript-format
+msgid "\"%s\" deleted"
+msgstr "\"%s\" silindi"
+
+#: src/window.ts:116
+msgid "Recording deleted"
+msgstr "Yazı silindi"
+
+#: src/window.ts:224
+msgid "Undo"
+msgstr "Geri qaytar"
