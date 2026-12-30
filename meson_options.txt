@@ -11,3 +11,9 @@ option(
         'offline-mirror',
         type: 'string'
 )
+option(
+        'priel',
+        type: 'feature',
+        value: 'auto',
+        description: 'Swipe to delete, long press and sheets'
+)

@@ -8,6 +8,7 @@ data/ui/recorder.ui
 data/ui/row.ui
 data/ui/window.ui
 src/application.ts
+src/priel.ts
 src/recorder.ts
 src/recorderWidget.ts
 src/row.ts

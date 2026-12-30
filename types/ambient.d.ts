@@ -12,3 +12,6 @@ declare interface String {
 declare interface Number {
   toFixed(digits: number): number;
 }
+
+/** From the build option `priel` */
+declare var HAVE_PRIEL: boolean | undefined;

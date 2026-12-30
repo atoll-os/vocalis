@@ -16,6 +16,7 @@ app = configure_file(
 
 sources = files(
   'application.ts',
+  'priel.ts',
   'main.ts',
   'recorder.ts',
   'recorderWidget.ts',
