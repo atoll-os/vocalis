@@ -15,6 +15,7 @@ is written to go upstream; offering one there is done by hand, not by an agent.
 | Record and play with a thumb, and lose nothing | in part | carried; upstream would want it in pieces |
 | tests: Names, times, deleting and widths | in part | carried |
 | Update German translation | no | carried |
+| recorder: Say why M4A is not offered | no | only for Atoll, not upstream |
 | docs: Describe Atoll's changes | no | only for Atoll, not upstream |
 
 What they change and why is in [docs/atoll-mobile.md](docs/atoll-mobile.md). With `-Dpriel=disabled` Vocalis builds and

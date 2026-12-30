@@ -35,7 +35,11 @@ There is one player, which moves into the row that is open. A waveform is read w
 ## Recording
 
 - **Nothing is lost.** Each piece goes to the file as soon as it is encoded. An app that was killed after 6 s left a
-  file of 6.2 s that plays. `stop()` waits for the end of the stream, at most 3 s, so that the file has a length.
+  file of 6.2 s that plays (Opus, the default). Killed after 4 s, Vorbis, Opus, FLAC and MP3, which are all the
+  preferences offer, leave 3 s or more that play. M4A would not (0 s, in GStreamer alone): its index comes last.
+  Upstream took it out of the preferences, and `recorder.ts` keeps it only to know old files. To offer it again, set
+  `mp4mux` to `fragment-duration=1000` and `fragment-mode=first-moov-then-finalise`: that left 6.0 s, and an ordinary
+  file when it ended as it should. `stop()` waits for the end of the stream, at most 3 s, so that the file has a length.
 - **Pause** closes the stream of the microphone, it does not record silence.
 - **Awake.** While it records or plays, the app asks the session manager not to suspend (GTK 4.24 asks only the portal,
   `application.inhibit()` is the second try). A pause may last until the battery is empty, so it does not count.
@@ -57,6 +61,7 @@ records asks first: nothing of it is in the list yet.
 
 - [Priel](https://github.com/atoll-os/priel): no swipe and no long press, popovers instead of sheets. Everything has a
   button, a key or a menu item. With `-Dpriel=enabled` it needs 0.0.9.
+- GStreamer's "bad" plugins: MP3 does not record, `id3mux` is in them. The other formats do.
 - a session manager, GNOME Calls or the portals: each is asked, and its absence is no error.
 
 It does not write down what is said. In Atoll the keyboard does that.

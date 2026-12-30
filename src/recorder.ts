@@ -62,6 +62,9 @@ export const EncodingProfiles = [
         extension: "mp3",
     },
 
+    // Only for recordings of old versions; the preferences do not offer it. Its
+    // index is written at the end: without mp4mux's fragment-duration nothing
+    // of it plays after a crash
     {
         name: "M4A",
         containerCaps: "video/quicktime,variant=(string)iso",
