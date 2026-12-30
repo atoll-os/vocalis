@@ -2,6 +2,7 @@
 <gresources>
   <gresource prefix="/app/drey/Vocalis@profile@/js">
     <file>application.js</file>
+    <file>calls.js</file>
     <file>awake.js</file>
     <file>priel.js</file>
     <file>main.js</file>

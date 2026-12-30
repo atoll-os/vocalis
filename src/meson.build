@@ -16,6 +16,7 @@ app = configure_file(
 
 sources = files(
   'application.ts',
+  'calls.ts',
   'awake.ts',
   'priel.ts',
   'main.ts',
