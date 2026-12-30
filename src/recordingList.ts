@@ -4,7 +4,7 @@ import GLib from "gi://GLib";
 import GObject from "gi://GObject";
 
 import { RecordingsDir } from "./application.js";
-import { Recording } from "./recording.js";
+import { ATTRIBUTES, Recording } from "./recording.js";
 
 export class RecordingList extends Gio.ListStore {
     private enumerator?: Gio.FileEnumerator;
@@ -27,22 +27,23 @@ export class RecordingList extends Gio.ListStore {
         this.dirMonitor.connect(
             "changed",
             (_dirMonitor, file1, file2, eventType) => {
-                const index = this.getIndex(file1);
+                const index = this.indexOf(file1);
 
                 switch (eventType) {
                     case Gio.FileMonitorEvent.MOVED_OUT:
+                    case Gio.FileMonitorEvent.DELETED:
                         if (index >= 0) this.remove(index);
                         break;
                     case Gio.FileMonitorEvent.MOVED_IN:
                         if (index === -1)
-                            this.sortedInsert(new Recording(file1));
+                            this.add(new Recording(file1));
                         break;
                 }
             },
         );
 
         void RecordingsDir.enumerate_children_async(
-            "standard::name",
+            ATTRIBUTES,
             Gio.FileQueryInfoFlags.NOFOLLOW_SYMLINKS,
             GLib.PRIORITY_LOW,
             this.cancellable,
@@ -60,6 +61,7 @@ export class RecordingList extends Gio.ListStore {
             return;
         }
 
+        const found: Recording[] = [];
         try {
             for (
                 let fileInfos = await this.nextFiles();
@@ -67,13 +69,16 @@ export class RecordingList extends Gio.ListStore {
                 fileInfos = await this.nextFiles()
             ) {
                 fileInfos.forEach((info) => {
+                    if (info.get_file_type() !== Gio.FileType.REGULAR) return;
                     const file = RecordingsDir.get_child(info.get_name());
-                    const recording = new Recording(file);
-                    this.sortedInsert(recording);
+                    found.push(new Recording(file, info));
                 });
             }
 
             this.enumerator?.close(this.cancellable);
+            // All at once, the latest first
+            found.sort((a, b) => b.timeModified.compare(a.timeModified));
+            this.splice(0, 0, found);
         } catch (e: unknown) {
             if (e instanceof GLib.Error) {
                 if (!e.matches(Gio.IOErrorEnum, Gio.IOErrorEnum.CANCELLED))
@@ -84,7 +89,7 @@ export class RecordingList extends Gio.ListStore {
 
     private async nextFiles(): Promise<Gio.FileInfo[]> {
         const fileInfos = await this.enumerator?.next_files_async(
-            5,
+            100,
             GLib.PRIORITY_LOW,
             this.cancellable,
         );
@@ -92,7 +97,11 @@ export class RecordingList extends Gio.ListStore {
         return fileInfos ? fileInfos : [];
     }
 
-    private getIndex(file: Gio.File): number {
+    public has(file: Gio.File): boolean {
+        return this.indexOf(file) >= 0;
+    }
+
+    public indexOf(file: Gio.File): number {
         for (let i = 0; i < this.get_n_items(); i++) {
             const item = this.get_item(i) as Recording;
             if (item.uri === file.get_uri()) return i;
@@ -100,7 +109,8 @@ export class RecordingList extends Gio.ListStore {
         return -1;
     }
 
-    private sortedInsert(recording: Recording): void {
+    /** Puts it where its time belongs. */
+    public add(recording: Recording): void {
         let added = false;
 
         for (let i = 0; i < this.get_n_items(); i++) {

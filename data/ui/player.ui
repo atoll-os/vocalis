@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <template class="Gjs_PlayerView" parent="GtkBox">
+    <property name="orientation">vertical</property>
+    <child>
+      <object class="GtkStack" id="waveformStack">
+        <property name="transition_type">crossfade</property>
+        <property name="margin_top">12</property>
+        <child>
+          <object class="GtkStackPage">
+            <property name="name">loading</property>
+            <property name="child">
+              <object class="AdwSpinner">
+                <property name="width_request">32</property>
+                <property name="height_request">32</property>
+                <property name="halign">center</property>
+                <property name="valign">center</property>
+              </object>
+            </property>
+          </object>
+        </child>
+      </object>
+    </child>
+    <child>
+      <object class="GtkCenterBox">
+        <property name="margin_start">14</property>
+        <property name="margin_end">14</property>
+        <property name="margin_top">6</property>
+        <property name="start_widget">
+          <object class="GtkLabel" id="position">
+            <style>
+              <class name="numeric"/>
+              <class name="caption"/>
+              <class name="dimmed"/>
+            </style>
+          </object>
+        </property>
+        <property name="end_widget">
+          <object class="GtkLabel" id="rest">
+            <style>
+              <class name="numeric"/>
+              <class name="caption"/>
+              <class name="dimmed"/>
+            </style>
+          </object>
+        </property>
+      </object>
+    </child>
+    <child>
+      <object class="GtkCenterBox" id="controls">
+        <property name="margin_start">8</property>
+        <property name="margin_end">8</property>
+        <property name="margin_top">6</property>
+        <property name="start_widget">
+          <object class="GtkMenuButton" id="shareButton">
+            <property name="valign">center</property>
+            <property name="halign">center</property>
+            <property name="tooltip_text" translatable="yes">Share</property>
+            <property name="menu_model">shareMenu</property>
+            <property name="icon_name">send-to-symbolic</property>
+            <style>
+              <class name="circular"/>
+              <class name="flat"/>
+              <class name="side-button"/>
+            </style>
+          </object>
+        </property>
+        <property name="center_widget">
+          <object class="GtkBox">
+            <property name="spacing">12</property>
+            <child>
+              <object class="GtkButton">
+                <property name="valign">center</property>
+                <property name="halign">center</property>
+                <property name="tooltip_text" translatable="yes">Seek 10s Backward</property>
+                <property name="action_name">player.seek-backward</property>
+                <property name="icon_name">skip-back-symbolic</property>
+                <style>
+                  <class name="circular"/>
+                  <class name="side-button"/>
+                </style>
+              </object>
+            </child>
+            <child>
+              <object class="GtkButton" id="playButton">
+                <property name="valign">center</property>
+                <property name="halign">center</property>
+                <property name="tooltip_text" translatable="yes">Play</property>
+                <property name="action_name">player.toggle</property>
+                <property name="icon_name">media-playback-start-symbolic</property>
+                <style>
+                  <class name="circular"/>
+                  <class name="play-button"/>
+                </style>
+              </object>
+            </child>
+            <child>
+              <object class="GtkButton">
+                <property name="valign">center</property>
+                <property name="halign">center</property>
+                <property name="tooltip_text" translatable="yes">Seek 10s Forward</property>
+                <property name="action_name">player.seek-forward</property>
+                <property name="icon_name">skip-forward-symbolic</property>
+                <style>
+                  <class name="circular"/>
+                  <class name="side-button"/>
+                </style>
+              </object>
+            </child>
+          </object>
+        </property>
+        <property name="end_widget">
+          <object class="GtkMenuButton" id="moreButton">
+            <property name="valign">center</property>
+            <property name="icon_name">view-more-symbolic</property>
+            <property name="tooltip_text" translatable="yes">More</property>
+            <property name="menu_model">menu</property>
+            <style>
+              <class name="circular"/>
+              <class name="flat"/>
+              <class name="side-button"/>
+            </style>
+          </object>
+        </property>
+      </object>
+    </child>
+  </template>
+  <menu id="shareMenu">
+    <section>
+      <item>
+        <attribute name="action">recording.email</attribute>
+        <attribute name="label" translatable="yes">Send by Email</attribute>
+      </item>
+      <item>
+        <attribute name="action">recording.open-with</attribute>
+        <attribute name="label" translatable="yes">Open With…</attribute>
+      </item>
+    </section>
+  </menu>
+  <menu id="menu">
+    <section>
+      <item>
+        <attribute name="action">recording.rename</attribute>
+        <attribute name="label" translatable="yes">Rename…</attribute>
+      </item>
+      <item>
+        <attribute name="action">recording.export</attribute>
+        <attribute name="label" translatable="yes">Export…</attribute>
+      </item>
+      <item>
+        <attribute name="action">recording.delete</attribute>
+        <attribute name="label" translatable="yes">Delete</attribute>
+      </item>
+    </section>
+  </menu>
+</interface>

@@ -5,6 +5,7 @@ app_conf.set('libdir', vocalis_libdir)
 app_conf.set('PACKAGE_VERSION', meson.project_version() + version_suffix)
 app_conf.set('GJS', gjs_console)
 app_conf.set('APPLICATION_ID', application_id)
+app_conf.set('HAVE_PRIEL', priel.found() ? 'true' : 'false')
 
 app = configure_file(
   input: 'app.drey.Vocalis.in',
@@ -16,13 +17,21 @@ app = configure_file(
 
 sources = files(
   'application.ts',
+  'awake.ts',
+  'calls.ts',
   'main.ts',
+  'microphones.ts',
+  'playerView.ts',
+  'preferencesDialog.ts',
+  'priel.ts',
   'recorder.ts',
   'recorderWidget.ts',
   'recording.ts',
   'recordingList.ts',
   'recordingListWidget.ts',
+  'renameDialog.ts',
   'row.ts',
+  'share.ts',
   'utils.ts',
   'waveform.ts',
   'window.ts',

@@ -10,9 +10,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: gnome-sound-recorder master\n"
-"Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/gnome-sound-recorder/"
-"issues\n"
-"POT-Creation-Date: 2020-10-04 19:04+0000\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-30 08:41+0000\n"
 "PO-Revision-Date: 2020-10-24 19:35+0200\n"
 "Last-Translator: Tim Sabsch <tim@sabsch.com>\n"
 "Language-Team: German <gnome-de@gnome.org>\n"
@@ -23,78 +22,75 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Poedit 2.4.1\n"
 
-#: data/appdata/org.gnome.SoundRecorder.metainfo.xml.in.in:5
-#: data/org.gnome.SoundRecorder.desktop.in.in:4 data/ui/window.ui:28
-#: src/application.js:32
-msgid "Sound Recorder"
-msgstr "Tonaufzeichner"
+#: data/app.drey.Vocalis.desktop.in.in:3
+#: data/app.drey.Vocalis.metainfo.xml.in.in:5 data/ui/window.ui:10
+#: src/application.ts:52 src/application.ts:199
+msgid "Vocalis"
+msgstr "Vocalis"
 
-#: data/appdata/org.gnome.SoundRecorder.metainfo.xml.in.in:6
-msgid "A simple, modern sound recorder for GNOME"
-msgstr "Ein einfacher, moderner Tonaufzeichner für GNOME"
-
-#: data/appdata/org.gnome.SoundRecorder.metainfo.xml.in.in:10
-msgid ""
-"Sound Recorder provides a simple and modern interface that provides a "
-"straight-forward way to record and play audio. It allows you to do basic "
-"editing, and create voice memos."
-msgstr ""
-"Der Tonaufzeichner stellt eine einfache und moderne Schnittstelle zur "
-"Verfügung, welche das Aufzeichnen und Abspielen von Tönen etc. ermöglicht. "
-"Grundlegende Bearbeitungsfunktionen und das Aufzeichnen von Gesprächsnotizen "
-"werden unterstützt."
-
-#: data/appdata/org.gnome.SoundRecorder.metainfo.xml.in.in:15
-msgid ""
-"Sound Recorder automatically handles the saving process so that you do not "
-"need to worry about accidentally discarding the previous recording."
-msgstr ""
-"Der Tonaufzeichner handhabt den Speicherungsprozess automatisch, so dass man "
-"sich keine Sorgen machen muss, vorherige Aufzeichnungen zu verlieren."
-
-#: data/appdata/org.gnome.SoundRecorder.metainfo.xml.in.in:19
-msgid "Supported audio formats:"
-msgstr "Unterstützte Tonformate:"
-
-#: data/appdata/org.gnome.SoundRecorder.metainfo.xml.in.in:21
-msgid "Ogg Vorbis, Opus, FLAC, MP3 and MOV"
-msgstr "Ogg Vorbis, Opus, FLAC, MP3 und MOV"
-
-#: data/appdata/org.gnome.SoundRecorder.metainfo.xml.in.in:69
-msgid "The GNOME Project"
-msgstr "Das GNOME-Projekt"
-
-#: data/org.gnome.SoundRecorder.desktop.in.in:5
+#: data/app.drey.Vocalis.desktop.in.in:4
 msgid "Record sound via the microphone and play it back"
 msgstr "Ton mit dem Mikrofon aufnehmen und wiedergeben"
 
 #. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
-#: data/org.gnome.SoundRecorder.desktop.in.in:10
-msgid "Audio;Application;Record;"
-msgstr "Audio;Anwendung;Aufnahme;Ton;Aufzeichnung;"
+#: data/app.drey.Vocalis.desktop.in.in:9
+msgid "Audio;Application;Record;Sound Recorder;"
+msgstr "Audio;Anwendung;Aufnehmen;Aufnahme;Aufzeichnen;Tonaufzeichner;Rekorder;Diktiergerät;Sprachmemo;"
 
-#: data/org.gnome.SoundRecorder.gschema.xml.in:16
+#: data/app.drey.Vocalis.metainfo.xml.in.in:6
+msgid "Take notes with your voice"
+msgstr "Notizen mit der Stimme machen"
+
+#: data/app.drey.Vocalis.metainfo.xml.in.in:10
+msgid ""
+"Vocalis provides a simple and modern interface that provides a straight-"
+"forward way to record and play voice memos."
+msgstr ""
+"Vocalis hat eine einfache und moderne Oberfläche, mit der sich Sprachnotizen "
+"ohne Umwege aufnehmen und abspielen lassen."
+
+#: data/app.drey.Vocalis.metainfo.xml.in.in:14
+msgid ""
+"Vocalis automatically handles the saving process so that you do not need to "
+"worry about accidentally discarding the previous recording."
+msgstr ""
+"Vocalis speichert von selbst, so dass keine Aufnahme aus Versehen verloren "
+"geht."
+
+#: data/app.drey.Vocalis.metainfo.xml.in.in:18
+msgid "Supported audio formats:"
+msgstr "Unterstützte Tonformate:"
+
+#: data/app.drey.Vocalis.metainfo.xml.in.in:20
+msgid "Opus, FLAC, MP3 and MOV"
+msgstr "Opus, FLAC, MP3 und MOV"
+
+#: data/app.drey.Vocalis.metainfo.xml.in.in:41
+msgid "Christopher Davis"
+msgstr "Christopher Davis"
+
+#: data/app.drey.Vocalis.gschema.xml.in:15
 msgid "Window size"
 msgstr "Fenstergröße"
 
-#: data/org.gnome.SoundRecorder.gschema.xml.in:17
+#: data/app.drey.Vocalis.gschema.xml.in:16
 msgid "Window size (width and height)."
 msgstr "Fenstergröße (Breite und Höhe)."
 
-#: data/org.gnome.SoundRecorder.gschema.xml.in:21
+#: data/app.drey.Vocalis.gschema.xml.in:20
 msgid "Window position"
 msgstr "Fensterposition"
 
-#: data/org.gnome.SoundRecorder.gschema.xml.in:22
+#: data/app.drey.Vocalis.gschema.xml.in:21
 msgid "Window position (x and y)."
 msgstr "Fensterposition (x und y)."
 
-#: data/org.gnome.SoundRecorder.gschema.xml.in:26
+#: data/app.drey.Vocalis.gschema.xml.in:25
 msgid "Maps media types to audio encoder preset names."
 msgstr ""
 "Leitet aus Medientypen die Namen von Voreinstellungen des Audio-Kodierers ab."
 
-#: data/org.gnome.SoundRecorder.gschema.xml.in:27
+#: data/app.drey.Vocalis.gschema.xml.in:26
 msgid ""
 "Maps media types to audio encoder preset names. If there is no mapping set, "
 "the default encoder settings will be used."
@@ -103,11 +99,11 @@ msgstr ""
 "ab. Wenn es keine Vorgabe für einen Medientypen gibt, so wird der Standard-"
 "Kodierer verwendet."
 
-#: data/org.gnome.SoundRecorder.gschema.xml.in:31
+#: data/app.drey.Vocalis.gschema.xml.in:30
 msgid "Available channels"
 msgstr "Verfügbare Kanäle"
 
-#: data/org.gnome.SoundRecorder.gschema.xml.in:32
+#: data/app.drey.Vocalis.gschema.xml.in:31
 msgid ""
 "Maps available channels. If there is not no mapping set, stereo channel will "
 "be used by default."
@@ -115,398 +111,408 @@ msgstr ""
 "Weist die verfügbaren Kanäle zu. Existiert noch keine Zuweisung, wird "
 "standardmäßig Stereo verwendet."
 
-#: data/ui/help-overlay.ui:15
+#: data/app.drey.Vocalis.gschema.xml.in:35
+msgid "Microphone to record with"
+msgstr "Mikrofon für die Aufnahme"
+
+#: data/app.drey.Vocalis.gschema.xml.in:36
+msgid ""
+"The name of the source at the sound server. Empty for the one the system has "
+"chosen, which is also taken while the chosen one is not connected."
+msgstr ""
+"Der Name der Quelle beim Klangserver. Leer für das vom System gewählte "
+"Mikrofon, das auch gilt, solange das gewählte nicht verbunden ist."
+
+#: data/ui/help-overlay.ui:11
 msgctxt "shortcut window"
 msgid "General"
 msgstr "Allgemein"
 
-#: data/ui/help-overlay.ui:20
+#: data/ui/help-overlay.ui:15
 msgctxt "shortcut window"
 msgid "Record"
 msgstr "Aufzeichnen"
 
-#: data/ui/help-overlay.ui:27
+#: data/ui/help-overlay.ui:21
 msgctxt "shortcut window"
 msgid "Stop Recording"
 msgstr "Aufzeichnung beenden"
 
-#: data/ui/help-overlay.ui:34
+#: data/ui/help-overlay.ui:27
 msgctxt "shortcut window"
 msgid "Play / Pause / Resume"
 msgstr "Wiedergabe / Pause / Fortfahren"
 
-#: data/ui/help-overlay.ui:42
+#: data/ui/help-overlay.ui:34
 msgctxt "shortcut window"
 msgid "Delete"
 msgstr "Löschen"
 
-#: data/ui/help-overlay.ui:49
+#: data/ui/help-overlay.ui:40
 msgctxt "shortcut window"
-msgid "Open menu"
-msgstr "Menü öffnen"
+msgid "Open Main Menu"
+msgstr "Hauptmenü öffnen"
 
-#: data/ui/help-overlay.ui:56
+#: data/ui/help-overlay.ui:46
 msgctxt "shortcut window"
-msgid "Keyboard shortcuts"
+msgid "Keyboard Shortcuts"
 msgstr "Tastenkürzel"
 
-#: data/ui/help-overlay.ui:63
+#: data/ui/help-overlay.ui:52
 msgctxt "shortcut window"
 msgid "Quit"
 msgstr "Beenden"
 
-#: data/ui/help-overlay.ui:71
+#: data/ui/help-overlay.ui:59
 msgctxt "shortcut window"
 msgid "Recording"
 msgstr "Aufnahme"
 
-#: data/ui/help-overlay.ui:76
+#: data/ui/help-overlay.ui:63
 msgctxt "shortcut window"
 msgid "Seek Backward"
 msgstr "Zurückspulen"
 
-#: data/ui/help-overlay.ui:83
+#: data/ui/help-overlay.ui:69
 msgctxt "shortcut window"
 msgid "Seek Forward"
 msgstr "Vorspulen"
 
-#: data/ui/help-overlay.ui:90
+#: data/ui/help-overlay.ui:75
 msgctxt "shortcut window"
 msgid "Rename"
 msgstr "Umbenennen"
 
-#: data/ui/help-overlay.ui:97
+#: data/ui/help-overlay.ui:81
 msgctxt "shortcut window"
 msgid "Export"
 msgstr "Exportieren"
 
-#: data/ui/recorder.ui:72
-msgid "Resume Recording"
-msgstr "Aufzeichnung fortsetzen"
+#: data/ui/player.ui:58 src/playerView.ts:129
+msgid "Share"
+msgstr "Teilen"
 
-#: data/ui/recorder.ui:96
-msgid "Pause Recording"
-msgstr "Aufzeichnung pausieren"
-
-#: data/ui/recorder.ui:128
-msgid "Stop Recording"
-msgstr "Aufzeichnung beenden"
-
-#: data/ui/recorder.ui:157
-msgid "Delete Recording"
-msgstr "Aufzeichnung löschen"
-
-#: data/ui/row.ui:165 data/ui/row.ui:444
-msgid "Export"
-msgstr "Exportieren"
-
-#: data/ui/row.ui:189 data/ui/row.ui:440
-msgid "Rename"
-msgstr "Umbenennen"
-
-#: data/ui/row.ui:241
-msgid "Save"
-msgstr "Speichern"
-
-#: data/ui/row.ui:278 src/recorderWidget.js:100
-msgid "Delete"
-msgstr "Löschen"
-
-#: data/ui/row.ui:313
+#: data/ui/player.ui:75
 msgid "Seek 10s Backward"
 msgstr "10 s zurückspulen"
 
-#: data/ui/row.ui:341
+#: data/ui/player.ui:88 src/playerView.ts:243
 msgid "Play"
 msgstr "Wiedergabe"
 
-#: data/ui/row.ui:367
-msgid "Pause"
-msgstr "Pause"
-
-#: data/ui/row.ui:399
+#: data/ui/player.ui:101
 msgid "Seek 10s Forward"
 msgstr "10 s vorspulen"
 
-#: data/ui/window.ui:60
-msgid "Record"
-msgstr "Aufnehmen"
+#: data/ui/player.ui:116
+msgid "More"
+msgstr "Mehr"
 
-#: data/ui/window.ui:149
-msgid "Add Recordings"
-msgstr "Aufnahmen hinzufügen"
+#: data/ui/player.ui:132 data/ui/row.ui:76
+msgid "Send by Email"
+msgstr "Als E-Mail senden"
 
-#: data/ui/window.ui:166
-msgid "Use the <b>Record</b> button to make sound recordings"
-msgstr "Verwenden Sie den Knopf <b>Aufnehmen</b> zur Tonaufzeichnung"
+#: data/ui/player.ui:136 data/ui/row.ui:80
+msgid "Open With…"
+msgstr "Öffnen mit …"
 
-#: data/ui/window.ui:237
-msgid "Undo"
-msgstr "Rückgängig"
+#: data/ui/player.ui:144 data/ui/row.ui:72
+msgid "Rename…"
+msgstr "Umbenennen …"
 
-#: data/ui/window.ui:254
-msgid "Close"
-msgstr "Schließen"
+#: data/ui/player.ui:148 data/ui/row.ui:84
+msgid "Export…"
+msgstr "Exportieren …"
 
-#: data/ui/window.ui:290
+#: data/ui/player.ui:152 data/ui/row.ui:88 src/priel.ts:76
+msgid "Delete"
+msgstr "Löschen"
+
+#: data/ui/preferences-dialog.ui:14
+msgid "Microphone"
+msgstr "Mikrofon"
+
+#: data/ui/preferences-dialog.ui:19
 msgid "Preferred Format"
 msgstr "Bevorzugtes Format"
 
-#: data/ui/window.ui:292
-msgid "Vorbis"
-msgstr "Vorbis"
-
-#: data/ui/window.ui:297
-msgid "Opus"
-msgstr "Opus"
-
-#: data/ui/window.ui:302
-msgid "FLAC"
-msgstr "FLAC"
-
-#: data/ui/window.ui:307
-msgid "MP3"
-msgstr "MP3"
-
-#: data/ui/window.ui:312
-msgid "M4A"
-msgstr "M4A"
-
-#: data/ui/window.ui:318
+#: data/ui/preferences-dialog.ui:34
 msgid "Audio Channel"
 msgstr "Audiokanal"
 
-#: data/ui/window.ui:320
+#: data/ui/preferences-dialog.ui:38
 msgid "Stereo"
 msgstr "Stereo"
 
-#: data/ui/window.ui:325
+#: data/ui/preferences-dialog.ui:39
 msgid "Mono"
 msgstr "Mono"
 
-#: data/ui/window.ui:332
+#: data/ui/recorder.ui:54
+msgid "Delete Recording"
+msgstr "Aufzeichnung löschen"
+
+#: data/ui/recorder.ui:67
+msgid "Stop Recording"
+msgstr "Aufzeichnung beenden"
+
+#: data/ui/rename-dialog.ui:4
+msgid "Rename"
+msgstr "Umbenennen"
+
+#: data/ui/rename-dialog.ui:26
+msgid "_Cancel"
+msgstr "A_bbrechen"
+
+#: data/ui/rename-dialog.ui:57
+msgid "Name"
+msgstr "Name"
+
+#: data/ui/window.ui:34 data/ui/window.ui:60
+msgid "Record"
+msgstr "Aufnehmen"
+
+#: data/ui/window.ui:47 src/window.ts:158
+msgid "Main Menu"
+msgstr "Hauptmenü"
+
+#: data/ui/window.ui:83
+msgid "Add Recordings"
+msgstr "Aufnahmen hinzufügen"
+
+#: data/ui/window.ui:122 data/ui/window.ui:134
+msgid "_Preferences"
+msgstr "_Einstellungen"
+
+#: data/ui/window.ui:126 data/ui/window.ui:142
+msgid "_About Vocalis"
+msgstr "_Info zu Vocalis"
+
+#: data/ui/window.ui:138
 msgid "_Keyboard Shortcuts"
 msgstr "_Tastenkürzel"
 
-#: data/ui/window.ui:337
-msgid "About Sound Recorder"
-msgstr "Info zu Tonaufzeichner"
-
 #. Translators: Replace "translator-credits" with your names, one name per line
-#: src/application.js:130
+#: src/application.ts:216
 msgid "translator-credits"
 msgstr ""
 "Christian Kirbach <christian.kirbach@gmail.com>, 2014\n"
 "Tim Sabsch <tim@sabsch.com>, 2019"
 
-#: src/application.js:132
-msgid "A Sound Recording Application for GNOME"
-msgstr "Eine Tonaufzeichnungsanwendung für GNOME"
+#: src/playerView.ts:71
+msgid "Position"
+msgstr "Position"
 
-#. Translators: ""Recording %d"" is the default name assigned to a file created
-#. by the application (for example, "Recording 1").
-#: src/recorder.js:113
+#: src/playerView.ts:243 src/window.ts:296
+msgid "Pause"
+msgstr "Pause"
+
+#: src/preferencesDialog.ts:45
+msgid "Chosen by the System"
+msgstr "Vom System gewählt"
+
+#: src/preferencesDialog.ts:50
+msgid "Not Connected"
+msgstr "Nicht verbunden"
+
+#: src/recorder.ts:161
 #, javascript-format
 msgid "Recording %d"
 msgstr "Aufnahme %d"
 
-#: src/recorderWidget.js:94
-msgid "Delete recording?"
+#: src/recorderWidget.ts:83
+msgid "Paused because of a phone call"
+msgstr "Wegen eines Anrufs angehalten"
+
+#: src/recorderWidget.ts:86
+msgid "No sound arrives. Is the microphone turned off in Settings?"
+msgstr ""
+"Es kommt kein Ton an. Ist das Mikrofon in den Einstellungen ausgeschaltet?"
+
+#: src/recorderWidget.ts:95
+msgid "Delete Recording?"
 msgstr "Aufnahme löschen?"
 
-#: src/recorderWidget.js:95
+#: src/recorderWidget.ts:96
 msgid "This recording will not be saved."
 msgstr "Diese Aufzeichnung wird nicht gespeichert."
 
-#: src/recorderWidget.js:99
-msgid "Resume"
-msgstr "Fortfahren"
+#: src/recorderWidget.ts:99
+msgid "_Keep"
+msgstr "_Behalten"
 
-#. Necessary code to move old recordings into the new location for few releases
-#. FIXME: Remove by 3.40/3.42
-#: src/recordingList.js:42
-msgid "Recordings"
-msgstr "Aufnahmen"
+#: src/recorderWidget.ts:100
+msgid "_Delete"
+msgstr "_Löschen"
 
-#. Translators: ""%s (Old)"" is the new name assigned to a file moved from
-#. the old recordings location
-#: src/recordingList.js:59
-#, javascript-format
-msgid "%s (Old)"
-msgstr "%s (Alt)"
+#: src/recorderWidget.ts:137
+msgid "Resume Recording"
+msgstr "Aufzeichnung fortsetzen"
 
-#: src/row.js:71
+#: src/recorderWidget.ts:138
+msgid "Pause Recording"
+msgstr "Aufzeichnung pausieren"
+
+#: src/recordingListWidget.ts:45
+msgid "The recording cannot be played"
+msgstr "Die Aufnahme lässt sich nicht abspielen"
+
+#: src/renameDialog.ts:54
+msgid "A name cannot contain “/” or begin with “.”"
+msgstr "Ein Name darf kein »/« enthalten und nicht mit ».« beginnen"
+
+#: src/renameDialog.ts:63
+msgid "There is a recording with this name already"
+msgstr "Eine Aufnahme mit diesem Namen gibt es schon"
+
+#: src/renameDialog.ts:83
+msgid "The recording cannot have this name"
+msgstr "Die Aufnahme kann nicht so heißen"
+
+#: src/row.ts:77
+msgid "Could not open an email app"
+msgstr "Keine E-Mail-App ließ sich öffnen"
+
+#: src/row.ts:79
+msgid "Could not open another app"
+msgstr "Keine andere App ließ sich öffnen"
+
+#: src/row.ts:148
 msgid "Export Recording"
 msgstr "Aufnahme exportieren"
 
-#: src/row.js:71
+#: src/row.ts:149
 msgid "_Export"
 msgstr "_Exportieren"
 
-#: src/row.js:71
-msgid "_Cancel"
-msgstr "A_bbrechen"
+#: src/row.ts:170
+msgid "Recording exported"
+msgstr "Aufnahme exportiert"
 
-#: src/utils.js:48
+#: src/row.ts:173
+msgid "The recording could not be exported"
+msgstr "Die Aufnahme konnte nicht exportiert werden"
+
+#: src/utils.ts:58
 msgid "Yesterday"
 msgstr "Gestern"
 
-#: src/utils.js:50
+#: src/utils.ts:60
 #, javascript-format
 msgid "%d day ago"
 msgid_plural "%d days ago"
 msgstr[0] "Vor %d Tag"
 msgstr[1] "Vor %d Tagen"
 
-#: src/utils.js:52
+#: src/utils.ts:62
 msgid "Last week"
 msgstr "Letzte Woche"
 
-#: src/utils.js:54
+#: src/utils.ts:64
 #, javascript-format
 msgid "%d week ago"
 msgid_plural "%d weeks ago"
 msgstr[0] "Vor %d Woche"
 msgstr[1] "Vor %d Wochen"
 
-#: src/utils.js:56
+#: src/utils.ts:68
 msgid "Last month"
 msgstr "Letzter Monat"
 
-#: src/utils.js:58
+#: src/utils.ts:70
 #, javascript-format
 msgid "%d month ago"
 msgid_plural "%d months ago"
 msgstr[0] "Vor %d Monat"
 msgstr[1] "Vor %d Monaten"
 
-#: src/utils.js:60
+#: src/utils.ts:74
 msgid "Last year"
 msgstr "Letztes Jahr"
 
-#: src/utils.js:62
+#: src/utils.ts:77
 #, javascript-format
 msgid "%d year ago"
 msgid_plural "%d years ago"
 msgstr[0] "Vor %d Jahr"
 msgstr[1] "Vor %d Jahren"
 
-#: src/window.js:71
+#: src/window.ts:165
+msgid "Close"
+msgstr "Schließen"
+
+#: src/window.ts:193
+msgid "Tap the red button to make a recording"
+msgstr "Zum Aufnehmen den roten Knopf antippen"
+
+#: src/window.ts:194
+msgid "Use the <b>Record</b> button to make sound recordings"
+msgstr "Verwenden Sie den Knopf <b>Aufnehmen</b> zur Tonaufzeichnung"
+
+#: src/window.ts:234
+msgid "Storage is full, the recording ended"
+msgstr "Speicher voll, Aufnahme beendet"
+
+#: src/window.ts:235
+msgid "There is too little storage to record"
+msgstr "Zu wenig Speicher zum Aufnehmen"
+
+#: src/window.ts:240
+msgid "The recording ended because of an error"
+msgstr "Die Aufnahme endete wegen eines Fehlers"
+
+#: src/window.ts:241
+msgid "The microphone cannot be used"
+msgstr "Das Mikrofon ist nicht benutzbar"
+
+#: src/window.ts:271 src/window.ts:288
+msgid "Recording"
+msgstr "Aufnahme läuft"
+
+#: src/window.ts:271
+msgid "Playing"
+msgstr "Wiedergabe läuft"
+
+#: src/window.ts:288
+msgid "Recording Paused"
+msgstr "Aufnahme angehalten"
+
+#: src/window.ts:292
+msgid "What was recorded so far is saved"
+msgstr "Das bisher Aufgenommene ist gesichert"
+
+#: src/window.ts:293
+msgid "The microphone is on"
+msgstr "Das Mikrofon ist an"
+
+#: src/window.ts:296
+msgid "Resume"
+msgstr "Fortfahren"
+
+#: src/window.ts:299
+msgid "Stop"
+msgstr "Beenden"
+
+#: src/window.ts:314
+msgid "Undo"
+msgstr "Rückgängig"
+
+#: src/window.ts:334
+msgid "Deleted"
+msgstr "Gelöscht"
+
+#: src/window.ts:338
 #, javascript-format
 msgid "\"%s\" deleted"
 msgstr "»%s« wurde gelöscht"
 
-#~| msgid "Recordings"
-#~ msgid "Cancel Recording"
-#~ msgstr "Aufzeichnung abbrechen"
+#: src/window.ts:340
+#, javascript-format
+msgid "%d recording deleted"
+msgid_plural "%d recordings deleted"
+msgstr[0] "%d Aufnahme gelöscht"
+msgstr[1] "%d Aufnahmen gelöscht"
 
-#~ msgid "Sound Recorder started"
-#~ msgstr "Tonaufzeichner gestartet"
-
-#~ msgid "Microphone volume level"
-#~ msgstr "Mikrofonlautstärke"
-
-#~ msgid "Microphone volume level."
-#~ msgstr "Mikrofonlautstärke."
-
-#~ msgid "Speaker volume level"
-#~ msgstr "Lautsprecher-Lautstärke"
-
-#~ msgid "Speaker volume level."
-#~ msgstr "Lautsprecher-Lautstärke."
-
-#~ msgid "org.gnome.SoundRecorder"
-#~ msgstr "org.gnome.SoundRecorder"
-
-#~ msgid "SoundRecorder"
-#~ msgstr "Tonaufzeichner"
-
-#~ msgid "Info"
-#~ msgstr "Info"
-
-#~ msgid "Done"
-#~ msgstr "Fertig"
-
-#~ msgctxt "File Name"
-#~ msgid "Name"
-#~ msgstr "Name"
-
-#~ msgid "Source"
-#~ msgstr "Quelle"
-
-#~ msgid "Date Modified"
-#~ msgstr "Änderungsdatum"
-
-#~ msgid "Date Created"
-#~ msgstr "Erstellungsdatum"
-
-#~ msgctxt "Media Type"
-#~ msgid "Type"
-#~ msgstr "Typ"
-
-#~ msgid "Unknown"
-#~ msgstr "Unbekannt"
-
-#~ msgid "Preferences"
-#~ msgstr "Einstellungen"
-
-#~ msgid "Recording…"
-#~ msgstr "Aufnehmen …"
-
-#~ msgid "%d Recorded Sound"
-#~ msgid_plural "%d Recorded Sounds"
-#~ msgstr[0] "%d Tonaufzeichnung"
-#~ msgstr[1] "%d Tonaufzeichnungen"
-
-#~ msgid "No Recorded Sounds"
-#~ msgstr "Keine Tonaufzeichnungen"
-
-#~ msgid "MOV"
-#~ msgstr "MOV"
-
-#~ msgid "Load More"
-#~ msgstr "Weitere laden"
-
-#~ msgid "Unable to play recording"
-#~ msgstr "Die Aufnahme kann nicht wiedergegeben werden"
-
-#~ msgid "Default mode"
-#~ msgstr "Vorgabemodus"
-
-#~ msgid "Volume"
-#~ msgstr "Lautstärke"
-
-#~ msgid "Microphone"
-#~ msgstr "Mikrofon"
-
-#~ msgid "Unable to create Recordings directory."
-#~ msgstr "Der Ordner für die Aufzeichnungen kann nicht angelegt werden."
-
-#~ msgid "Please install the GStreamer 1.0 PulseAudio plugin."
-#~ msgstr ""
-#~ "Bitte installieren Sie die PulseAudio-Erweiterung für GStreamer 1.0."
-
-#~ msgid "Your audio capture settings are invalid."
-#~ msgstr "Ihre Einstellungen zur Tonaufnahme sind ungültig."
-
-#~ msgid "Not all elements could be created."
-#~ msgstr "Es konnten nicht alle Elemente erstellt werden."
-
-#~ msgid "Not all of the elements were linked."
-#~ msgstr "Es wurden nicht alle Elemente verknüpft."
-
-#~ msgid "No Media Profile was set."
-#~ msgstr "Es wurde kein Medienprofil festgelegt."
-
-#~ msgid ""
-#~ "Unable to set the pipeline \n"
-#~ " to the recording state."
-#~ msgstr ""
-#~ "Die Weiterleitung kann nicht auf \n"
-#~ " Aufnahmestatus geschaltet werden."
-
-#~ msgid "Clip %d"
-#~ msgstr "Clip %d"
-
-#~ msgid "About"
-#~ msgstr "Info"
+#: src/window.ts:363
+msgid "The recording could not be deleted"
+msgstr "Die Aufnahme konnte nicht gelöscht werden"

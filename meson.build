@@ -46,6 +46,7 @@ dependency('libadwaita-1', version: '>= 1.6.alpha')
 dependency('gobject-introspection-1.0', version: '>= 1.31.6')
 dependency('gstreamer-1.0')
 dependency('gstreamer-pbutils-1.0')
+priel = dependency('priel-0', version: '>= 0.0.9', required: get_option('priel'))
 
 
 gnome = import('gnome')
@@ -56,6 +57,7 @@ tsc = find_program('tsc', required: true)
 subdir('data')
 subdir('src')
 subdir('po')
+subdir('tests')
 
 
 install_symlink(

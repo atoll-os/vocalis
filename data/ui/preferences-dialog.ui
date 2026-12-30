@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <template class="Gjs_PreferencesDialog" parent="AdwPreferencesDialog">
+    <property name="content_width">480</property>
+    <style>
+      <class name="priel-touch"/>
+    </style>
+    <child>
+      <object class="AdwPreferencesPage">
+        <child>
+          <object class="AdwPreferencesGroup">
+            <child>
+              <object class="AdwComboRow" id="microphone">
+                <property name="title" translatable="yes">Microphone</property>
+              </object>
+            </child>
+            <child>
+              <object class="AdwComboRow" id="format">
+                <property name="title" translatable="yes">Preferred Format</property>
+                <property name="model">
+                  <object class="GtkStringList">
+                    <items>
+                      <item>Vorbis</item>
+                      <item>Opus</item>
+                      <item>FLAC</item>
+                      <item>MP3</item>
+                    </items>
+                  </object>
+                </property>
+              </object>
+            </child>
+            <child>
+              <object class="AdwComboRow" id="channels">
+                <property name="title" translatable="yes">Audio Channel</property>
+                <property name="model">
+                  <object class="GtkStringList">
+                    <items>
+                      <item translatable="yes">Stereo</item>
+                      <item translatable="yes">Mono</item>
+                    </items>
+                  </object>
+                </property>
+              </object>
+            </child>
+          </object>
+        </child>
+      </object>
+    </child>
+  </template>
+</interface>

@@ -11,6 +11,7 @@ imports.package.init({
 
 pkg.initGettext();
 pkg.initFormat();
+globalThis.HAVE_PRIEL = @HAVE_PRIEL@;
 
 const module = await import('resource:///app/drey/Vocalis@profile@/js/main.js');
 const exitCode = await module.main(programArgs);

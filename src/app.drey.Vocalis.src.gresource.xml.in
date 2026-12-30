@@ -2,13 +2,21 @@
 <gresources>
   <gresource prefix="/app/drey/Vocalis@profile@/js">
     <file>application.js</file>
+    <file>awake.js</file>
+    <file>calls.js</file>
     <file>main.js</file>
+    <file>microphones.js</file>
+    <file>playerView.js</file>
+    <file>preferencesDialog.js</file>
+    <file>priel.js</file>
     <file>recorder.js</file>
     <file>recorderWidget.js</file>
     <file>recording.js</file>
     <file>recordingList.js</file>
     <file>recordingListWidget.js</file>
+    <file>renameDialog.js</file>
     <file>row.js</file>
+    <file>share.js</file>
     <file>utils.js</file>
     <file>waveform.js</file>
     <file>window.js</file>

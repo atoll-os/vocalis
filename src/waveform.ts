@@ -34,14 +34,16 @@ export enum WaveType {
 }
 
 const GUTTER = 4;
+// So far a finger moves before it is clear whether it moves the waveform or
+// scrolls the list
+const DRAG_THRESHOLD = 8;
 
 export class WaveForm extends Gtk.DrawingArea {
     private _peaks: number[];
     private _position: number;
     private dragGesture?: Gtk.GestureDrag;
-    private hcId: number;
-    private accentId: number;
-    private lastX?: number;
+    private startX = 0;
+    private isDragged = false;
 
     private waveType: WaveType;
 
@@ -71,6 +73,8 @@ export class WaveForm extends Gtk.DrawingArea {
                     ),
                 },
                 Signals: {
+                    // While the finger moves, and when it has let go
+                    "position-moved": { param_types: [GObject.TYPE_DOUBLE] },
                     "position-changed": { param_types: [GObject.TYPE_DOUBLE] },
                     "gesture-pressed": {},
                 },
@@ -97,10 +101,10 @@ export class WaveForm extends Gtk.DrawingArea {
         }
 
         const styleManager = Adw.StyleManager.get_default();
-        this.hcId = styleManager.connect("notify::high-contrast", () => {
+        styleManager.connect("notify::high-contrast", () => {
             this.queue_draw();
         });
-        this.accentId = styleManager.connect("notify::accent-color", () => {
+        styleManager.connect("notify::accent-color", () => {
             this.queue_draw();
         });
 
@@ -108,20 +112,47 @@ export class WaveForm extends Gtk.DrawingArea {
         this.set_draw_func(this.drawFunc.bind(this));
     }
 
-    private dragBegin(gesture: Gtk.GestureDrag): void {
-        gesture.set_state(Gtk.EventSequenceState.CLAIMED);
-        this.emit("gesture-pressed");
+    private dragBegin(): void {
+        this.startX = this._position;
+        this.isDragged = false;
     }
 
-    private dragUpdate(_gesture: Gtk.GestureDrag, offsetX: number): void {
-        if (this.lastX) {
-            this._position = this.clamped(offsetX + this.lastX);
+    private dragUpdate(
+        gesture: Gtk.GestureDrag,
+        offsetX: number,
+        offsetY: number,
+    ): void {
+        if (!this.isDragged) {
+            const [x, y] = [Math.abs(offsetX), Math.abs(offsetY)];
+            if (Math.max(x, y) < DRAG_THRESHOLD) return;
+            if (y > x) {
+                gesture.set_state(Gtk.EventSequenceState.DENIED);
+                return;
+            }
+            gesture.set_state(Gtk.EventSequenceState.CLAIMED);
+            this.isDragged = true;
+            this.emit("gesture-pressed");
+        }
+
+        this._position = this.clamped(offsetX + this.startX);
+        this.queue_draw();
+        this.emit("position-moved", this.position);
+    }
+
+    private dragEnd(gesture: Gtk.GestureDrag): void {
+        if (!this.isDragged) {
+            // A tap plays from where it was
+            if (gesture.get_current_button() === 0) return;
+            const [ok, x] = gesture.get_start_point();
+            if (!ok || this._peaks.length === 0) return;
+            gesture.set_state(Gtk.EventSequenceState.CLAIMED);
+            this.emit("gesture-pressed");
+            this._position = this.clamped(
+                this.startX + this.get_width() / 2 - x,
+            );
             this.queue_draw();
         }
-    }
-
-    private dragEnd(): void {
-        this.lastX = this._position;
+        this.isDragged = false;
         this.emit("position-changed", this.position);
     }
 
@@ -166,7 +197,15 @@ export class WaveForm extends Gtk.DrawingArea {
 
         ctx.setLineWidth(2);
 
-        for (const peak of da._peaks) {
+        // A recording of hours has many more than fit
+        const first =
+            da.waveType === WaveType.Player
+                ? Math.max(0, Math.floor(-pointer / GUTTER))
+                : 0;
+        pointer += first * GUTTER;
+
+        for (let i = first; i < da._peaks.length; i++) {
+            const peak = da._peaks[i];
             // don't try to render peaks outside the widget's width
             if (pointer > da.get_allocated_width()) {
                 break;
@@ -193,7 +232,7 @@ export class WaveForm extends Gtk.DrawingArea {
             if (this._peaks.length > this.get_allocated_width() / (2 * GUTTER))
                 this._peaks.pop();
 
-            this._peaks.unshift(p.toFixed(2));
+            this._peaks.unshift(p);
             this.queue_draw();
         }
     }
@@ -204,15 +243,16 @@ export class WaveForm extends Gtk.DrawingArea {
     }
 
     public set position(pos: number) {
-        if (this._peaks) {
+        // Not under the finger
+        if (this._peaks && !this.isDragged) {
             this._position = this.clamped(-pos * this._peaks.length * GUTTER);
-            this.lastX = this._position;
             this.queue_draw();
             this.notify("position");
         }
     }
 
     public get position(): number {
+        if (this._peaks.length === 0) return 0;
         return -this._position / (this._peaks.length * GUTTER);
     }
 
@@ -228,10 +268,8 @@ export class WaveForm extends Gtk.DrawingArea {
         cr.setSourceRGBA(rgba.red, rgba.green, rgba.blue, rgba.alpha);
     }
 
-    public destroy(): void {
-        Adw.StyleManager.get_default().disconnect(this.hcId);
-        Adw.StyleManager.get_default().disconnect(this.accentId);
-        this._peaks.length = 0;
+    public clear(): void {
+        this._peaks = [];
         this.queue_draw();
     }
 }

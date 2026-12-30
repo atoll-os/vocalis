@@ -8,6 +8,31 @@ import GstPbutils from "gi://GstPbutils";
 import { CacheDir } from "./application.js";
 import { EncodingProfiles } from "./recorder.js";
 
+// What a list has to know of a file
+export const ATTRIBUTES =
+    "standard::name,standard::type,standard::content-type,time::modified,time::created";
+
+// One after the other: a discoverer or a pipeline for each of some hundred
+// recordings would run at the same time
+class Durations {
+    private discoverer?: GstPbutils.Discoverer;
+    private waiting = new Map<string, (duration: number) => void>();
+
+    public ask(uri: string, found: (duration: number) => void): void {
+        if (!this.discoverer) {
+            this.discoverer = new GstPbutils.Discoverer();
+            this.discoverer.connect("discovered", (_discoverer, info) => {
+                this.waiting.get(info.get_uri())?.(info.get_duration());
+                this.waiting.delete(info.get_uri());
+            });
+            this.discoverer.start();
+        }
+        this.waiting.set(uri, found);
+        this.discoverer.discover_uri_async(uri);
+    }
+}
+const durations = new Durations();
+
 function isNumArray(input: unknown): input is number[] {
     return Array.isArray(input) && input.every((i) => typeof i === "number");
 }
@@ -15,13 +40,14 @@ function isNumArray(input: unknown): input is number[] {
 export class Recording extends GObject.Object {
     private _file: Gio.File;
     private _peaks: number[];
-    private loadedPeaks: number[];
+    private isLoadingPeaks = false;
+    private isDurationAsked = false;
     private _extension?: string;
     private _timeModified: GLib.DateTime;
     private _timeCreated: GLib.DateTime;
     private _duration?: number;
 
-    public pipeline?: Gst.Bin | null;
+    private pipeline?: Gst.Bin | null;
 
     static {
         GObject.registerClass(
@@ -31,14 +57,13 @@ export class Recording extends GObject.Object {
                     "peaks-loading": {},
                 },
                 Properties: {
-                    duration: GObject.ParamSpec.int(
+                    duration: GObject.ParamSpec.double(
                         "duration",
                         "Recording Duration",
                         "Recording duration in nanoseconds",
-                        GObject.ParamFlags.READWRITE |
-                            GObject.ParamFlags.CONSTRUCT,
+                        GObject.ParamFlags.READABLE,
                         0,
-                        GLib.MAXINT16,
+                        Number.MAX_SAFE_INTEGER,
                         0,
                     ),
                     name: GObject.ParamSpec.string(
@@ -55,18 +80,15 @@ export class Recording extends GObject.Object {
         );
     }
 
-    constructor(file: Gio.File) {
+    constructor(file: Gio.File, known?: Gio.FileInfo) {
         super();
 
         this._file = file;
         this._peaks = [];
-        this.loadedPeaks = [];
 
-        const info = file.query_info(
-            "time::created,time::modified,standard::content-type",
-            0,
-            null,
-        );
+        const info =
+            known ??
+            file.query_info(ATTRIBUTES, Gio.FileQueryInfoFlags.NONE, null);
         const contentType = info.get_attribute_string("standard::content-type");
 
         for (const profile of EncodingProfiles) {
@@ -80,16 +102,6 @@ export class Recording extends GObject.Object {
         const timeCreated = info.get_attribute_uint64("time::created");
         this._timeModified = GLib.DateTime.new_from_unix_local(timeModified);
         this._timeCreated = GLib.DateTime.new_from_unix_local(timeCreated);
-
-        const discoverer = new GstPbutils.Discoverer();
-        discoverer.start();
-        discoverer.connect("discovered", (_discoverer, audioInfo) => {
-            this._duration = audioInfo.get_duration();
-
-            this.notify("duration");
-        });
-
-        discoverer.discover_uri_async(this.uri);
     }
 
     public get name(): string | null {
@@ -98,7 +110,18 @@ export class Recording extends GObject.Object {
 
     public set name(filename: string | null) {
         if (filename && filename !== this.name) {
+            const cache = this.waveformCache;
             this._file = this._file.set_display_name(filename, null);
+            try {
+                cache.move(
+                    this.waveformCache,
+                    Gio.FileCopyFlags.OVERWRITE,
+                    null,
+                    null,
+                );
+            } catch (_error) {
+                // It is made anew when it is needed
+            }
             this.notify("name");
         }
     }
@@ -117,7 +140,14 @@ export class Recording extends GObject.Object {
 
     public get duration(): number {
         if (this._duration) return this._duration;
-        else return 0;
+        if (!this.isDurationAsked) {
+            this.isDurationAsked = true;
+            durations.ask(this.uri, (duration) => {
+                this._duration = duration;
+                this.notify("duration");
+            });
+        }
+        return 0;
     }
 
     public get file(): Gio.File {
@@ -150,21 +180,44 @@ export class Recording extends GObject.Object {
     }
 
     public async delete(): Promise<void> {
+        this.release();
         await this._file.trash_async(GLib.PRIORITY_HIGH, null);
-        await this.waveformCache.trash_async(GLib.PRIORITY_DEFAULT, null);
+        this.waveformCache.delete_async(GLib.PRIORITY_DEFAULT, null, null);
     }
 
-    public save(dest: Gio.File): void {
-        void this.file.copy_async(
-            dest,
-            Gio.FileCopyFlags.NONE,
-            GLib.PRIORITY_DEFAULT,
-            null,
-            null,
-            (obj: Gio.File | null, res: Gio.AsyncResult) => {
-                if (obj?.copy_finish(res)) log("Exporting file: done");
-            },
-        );
+    /** The name with the ending other apps and devices know the format by. */
+    public get exportName(): string {
+        const name = this.name ?? "";
+        const ending = `.${this._extension ?? "ogg"}`;
+        return name.toLowerCase().endsWith(ending) ? name : name + ending;
+    }
+
+    public async save(dest: Gio.File): Promise<void> {
+        await new Promise<void>((resolve, reject) => {
+            this.file.copy_async(
+                dest,
+                Gio.FileCopyFlags.OVERWRITE,
+                GLib.PRIORITY_DEFAULT,
+                null,
+                null,
+                (_file: Gio.File | null, result: Gio.AsyncResult) => {
+                    try {
+                        this.file.copy_finish(result);
+                        resolve();
+                    } catch (error) {
+                        reject(error as Error);
+                    }
+                },
+            );
+        });
+    }
+
+    /** Stops what is still running for it. */
+    public release(): void {
+        this.pipeline?.get_bus()?.remove_signal_watch();
+        this.pipeline?.set_state(Gst.State.NULL);
+        this.pipeline = null;
+        this.isLoadingPeaks = false;
     }
 
     public get waveformCache(): Gio.File {
@@ -172,6 +225,8 @@ export class Recording extends GObject.Object {
     }
 
     public async loadPeaks(): Promise<void> {
+        if (this._peaks.length > 0 || this.isLoadingPeaks) return;
+        this.isLoadingPeaks = true;
         try {
             const bytes = (await this.waveformCache.load_bytes_async(null))[0];
             const decoder = new TextDecoder("utf-8");
@@ -182,34 +237,23 @@ export class Recording extends GObject.Object {
                         decoder.decode(data),
                     );
                     if (isNumArray(parsedJSON)) {
+                        this.isLoadingPeaks = false;
                         this._peaks = parsedJSON;
                         this.emit("peaks-updated");
                     } else {
-                        throw new GLib.NumberParserError({
-                            message: "Failed to parse waveform",
-                            code: GLib.NumberParserError.INVALID,
-                        });
+                        throw new Error("Failed to parse waveform");
                     }
                 }
             }
         } catch (error) {
-            if (error instanceof GLib.Error) {
-                log(`Error reading waveform data file: ${error.message}`);
-                if (
-                    error.matches(Gio.IOErrorEnum, Gio.IOErrorEnum.NOT_FOUND) ||
-                    error.matches(
-                        GLib.NumberParserError,
-                        GLib.NumberParserError.INVALID,
-                    )
-                ) {
-                    this.emit("peaks-loading");
-                    this.generatePeaks();
-                }
-            }
+            // Not there yet, or not readable: from the sound itself
+            this.emit("peaks-loading");
+            this.generatePeaks();
         }
     }
 
     private generatePeaks(): void {
+        const peaks: number[] = [];
         this.pipeline = Gst.parse_launch(
             "uridecodebin name=uridecodebin ! audioconvert ! audio/x-raw,channels=1 ! level name=level ! fakesink name=faked",
         ) as Gst.Bin;
@@ -219,10 +263,10 @@ export class Recording extends GObject.Object {
 
         const fakesink = this.pipeline.get_by_name("faked");
         fakesink?.set_property("qos", false);
-        fakesink?.set_property("sync", true);
+        // As fast as it can be read, not as fast as it plays
+        fakesink?.set_property("sync", false);
 
         const bus = this.pipeline.get_bus();
-        this.pipeline.set_state(Gst.State.PLAYING);
         bus?.add_signal_watch();
 
         bus?.connect("message", (_bus: Gst.Bus, message: Gst.Message) => {
@@ -236,17 +280,24 @@ export class Recording extends GObject.Object {
 
                         if (peakVal) {
                             const peak = peakVal.get_nth(0) as number;
-                            this.loadedPeaks.push(Math.pow(10, peak / 20));
+                            peaks.push(
+                                Math.round(
+                                    Math.pow(10, Math.min(peak, 0) / 20) * 100,
+                                ) / 100,
+                            );
                         }
                     }
                     break;
                 }
                 case Gst.MessageType.EOS:
-                    this.peaks = this.loadedPeaks;
-                    this.pipeline?.set_state(Gst.State.NULL);
-                    this.pipeline = null;
+                case Gst.MessageType.ERROR:
+                    this.release();
+                    // Without a sound there is a flat line, no spinner
+                    if (peaks.length > 0) this.peaks = peaks;
+                    else this.emit("peaks-updated");
                     break;
             }
         });
+        this.pipeline.set_state(Gst.State.PLAYING);
     }
 }
