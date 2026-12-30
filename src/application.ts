@@ -33,6 +33,8 @@ export const CacheDir = Gio.file_new_for_path(
 );
 export const Settings = new Gio.Settings({ schema: pkg.name });
 
+import { PreferencesDialog } from "./preferencesDialog.js";
+import { initPriel } from "./priel.js";
 import { Window } from "./window.js";
 
 export class Application extends Adw.Application {
@@ -90,11 +92,20 @@ export class Application extends Adw.Application {
     }
 
     private initAppMenu(): void {
-        const profileAction = Settings.create_action("audio-profile");
-        this.add_action(profileAction);
+        const preferencesAction = new Gio.SimpleAction({ name: "preferences" });
+        preferencesAction.connect("activate", () =>
+            new PreferencesDialog().present(this.window),
+        );
+        this.add_action(preferencesAction);
 
-        const channelAction = Settings.create_action("audio-channel");
-        this.add_action(channelAction);
+        // For the notification, which knows the application only
+        const toggleAction = new Gio.SimpleAction({ name: "recording-toggle" });
+        toggleAction.connect("activate", () => this.window?.toggle());
+        this.add_action(toggleAction);
+
+        const stopAction = new Gio.SimpleAction({ name: "recording-stop" });
+        stopAction.connect("activate", () => void this.window?.stop());
+        this.add_action(stopAction);
 
         const aboutAction = new Gio.SimpleAction({ name: "about" });
         aboutAction.connect("activate", this.showAbout.bind(this));
@@ -108,6 +119,7 @@ export class Application extends Adw.Application {
         });
         this.add_action(quitAction);
 
+        this.set_accels_for_action("app.preferences", ["<Primary>comma"]);
         this.set_accels_for_action("app.quit", ["<Primary>q"]);
         this.set_accels_for_action("win.open-primary-menu", ["F10"]);
         this.set_accels_for_action("win.show-help-overlay", [
@@ -118,11 +130,9 @@ export class Application extends Adw.Application {
         this.set_accels_for_action("recorder.resume", ["space"]);
         this.set_accels_for_action("recorder.cancel", ["Delete"]);
         this.set_accels_for_action("recorder.stop", ["s"]);
-        /* TODO: Fix recording.* keybindings */
-        this.set_accels_for_action("recording.play", ["space"]);
-        this.set_accels_for_action("recording.pause", ["space"]);
-        this.set_accels_for_action("recording.seek-backward", ["b"]);
-        this.set_accels_for_action("recording.seek-forward", ["n"]);
+        this.set_accels_for_action("player.toggle", ["space"]);
+        this.set_accels_for_action("player.seek-backward", ["b"]);
+        this.set_accels_for_action("player.seek-forward", ["n"]);
         this.set_accels_for_action("recording.rename", ["F2"]);
         this.set_accels_for_action("recording.delete", ["Delete"]);
         this.set_accels_for_action("recording.export", ["<Primary>s"]);
@@ -141,6 +151,26 @@ export class Application extends Adw.Application {
         }
     }
 
+    // Copies that were made for other apps, which have read them by now
+    private clearShared(): void {
+        const dir = CacheDir.get_child("shared");
+        try {
+            const files = dir.enumerate_children(
+                "standard::name",
+                Gio.FileQueryInfoFlags.NOFOLLOW_SYMLINKS,
+                null,
+            );
+            for (
+                let info = files.next_file(null);
+                info;
+                info = files.next_file(null)
+            )
+                dir.get_child(info.get_name()).delete(null);
+        } catch (_error) {
+            // There are none
+        }
+    }
+
     public vfunc_startup(): void {
         super.vfunc_startup();
         log("Vocalis (%s)".format(pkg.name));
@@ -150,6 +180,8 @@ export class Application extends Adw.Application {
 
         this.initUserDirectory(CacheDir);
         this.initUserDirectory(RecordingsDir);
+        this.clearShared();
+        initPriel();
 
         this.initAppMenu();
     }

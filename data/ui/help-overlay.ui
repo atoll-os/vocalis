@@ -59,13 +59,13 @@
             <property name="title" translatable="yes" context="shortcut window">Recording</property>
              <child>
               <object class="GtkShortcutsShortcut">
-                <property name="action-name">recording.seek-backward</property>
+                <property name="action-name">player.seek-backward</property>
                 <property name="title" translatable="yes" context="shortcut window">Seek Backward</property>
               </object>
             </child>
              <child>
               <object class="GtkShortcutsShortcut">
-                <property name="action-name">recording.seek-forward</property>
+                <property name="action-name">player.seek-forward</property>
                 <property name="title" translatable="yes" context="shortcut window">Seek Forward</property>
               </object>
             </child>

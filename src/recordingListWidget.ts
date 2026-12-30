@@ -1,35 +1,34 @@
 /* exported RecordingsListWidget */
 import Adw from "gi://Adw";
-import GObject from "gi://GObject";
-import Gst from "gi://Gst";
-import GstPlayer from "gi://GstPlayer";
-import Gtk from "gi://Gtk?version=4.0";
 import Gio from "gi://Gio";
+import GObject from "gi://GObject";
+import Gtk from "gi://Gtk?version=4.0";
 
-import { Row, RowState } from "./row.js";
+import { PlayerView } from "./playerView.js";
 import { Recording } from "./recording.js";
-import { WaveForm } from "./waveform.js";
+import { Row } from "./row.js";
 
 export class RecordingsListWidget extends Adw.Bin {
-    private player: GstPlayer.Player;
     public list: Gtk.ListBox;
-    public activeRow?: Row | null;
-    public activePlayingRow?: Row | null;
+    public player: PlayerView;
+    private activeRow?: Row | null;
+    private isCompact = false;
 
     static {
         GObject.registerClass(
             {
                 Signals: {
-                    "row-deleted": {
-                        param_types: [GObject.TYPE_OBJECT, GObject.TYPE_INT],
-                    },
+                    "row-deleted": { param_types: [GObject.TYPE_OBJECT] },
+                    message: { param_types: [GObject.TYPE_STRING] },
+                    // Another row is open, or none
+                    opened: {},
                 },
             },
             this,
         );
     }
 
-    constructor(model: Gio.ListModel, player: GstPlayer.Player) {
+    constructor(model: Gio.ListModel) {
         super();
         this.list = Gtk.ListBox.new();
         this.list.valign = Gtk.Align.START;
@@ -39,144 +38,69 @@ export class RecordingsListWidget extends Adw.Bin {
         this.list.margin_bottom = 12;
         this.list.activate_on_single_click = true;
         this.list.add_css_class("boxed-list");
-
         this.set_child(this.list);
 
-        this.player = player;
-        this.player.connect(
-            "state-changed",
-            (_player: GstPlayer.Player, state: GstPlayer.PlayerState) => {
-                if (
-                    state === GstPlayer.PlayerState.STOPPED &&
-                    this.activePlayingRow
-                ) {
-                    this.activePlayingRow.state = RowState.Paused;
-                    this.activePlayingRow.waveform.position = 0.0;
-                } else if (state === GstPlayer.PlayerState.PLAYING) {
-                    if (this.activePlayingRow)
-                        this.activePlayingRow.state = RowState.Playing;
-                }
-            },
-        );
-
-        this.player.connect(
-            "position-updated",
-            (_player: GstPlayer.Player, pos: number) => {
-                if (this.activePlayingRow) {
-                    const duration = this.activePlayingRow.recording.duration;
-                    this.activePlayingRow.waveform.position = pos / duration;
-                }
-            },
+        this.player = new PlayerView();
+        this.player.connect("failed", () =>
+            this.emit("message", _("The recording cannot be played")),
         );
 
         this.list.bind_model(model, (item: GObject.Object) => {
-            const recording = item as Recording;
-            const row = new Row(recording);
-
-            row.waveform.connect("gesture-pressed", () => {
-                if (!this.activePlayingRow || this.activePlayingRow !== row) {
-                    if (this.activePlayingRow)
-                        this.activePlayingRow.waveform.position = 0.0;
-
-                    this.activePlayingRow = row;
-                    this.player.set_uri(recording.uri);
-                }
-            });
-
-            row.waveform.connect(
-                "position-changed",
-                (_wave: WaveForm, position: number) => {
-                    this.player.seek(position * row.recording.duration);
-                },
+            const row = new Row(item as Recording);
+            row.setCompact(this.isCompact);
+            row.connect("message", (_row: Row, message: string) =>
+                this.emit("message", message),
             );
-
-            row.connect("play", (_row: Row) => {
-                if (this.activePlayingRow) {
-                    if (this.activePlayingRow !== _row) {
-                        this.activePlayingRow.state = RowState.Paused;
-                        this.activePlayingRow.waveform.position = 0.0;
-                        this.player.set_uri(recording.uri);
-                    }
-                } else {
-                    this.player.set_uri(recording.uri);
-                }
-
-                this.activePlayingRow = _row;
-                this.player.play();
-            });
-
-            row.connect("pause", () => {
-                this.player.pause();
-            });
-
-            row.connect("seek-backward", (row: Row) => {
-                let position = this.player.position - 10 * Gst.SECOND;
-                position =
-                    position < 0 || position > row.recording.duration
-                        ? 0
-                        : position;
-                this.player.seek(position);
-            });
-            row.connect("seek-forward", (_row: Row) => {
-                let position = this.player.position + 10 * Gst.SECOND;
-                position =
-                    position < 0 || position > _row.recording.duration
-                        ? 0
-                        : position;
-                this.player.seek(position);
-            });
-
             row.connect("deleted", () => {
-                if (row === this.activeRow) this.activeRow = null;
-
-                if (row === this.activePlayingRow) {
-                    this.activePlayingRow = null;
-                    this.player.stop();
-                }
-
-                const index = row.get_index();
-                this.isolateAt(index, false);
-                this.emit("row-deleted", row.recording, index);
+                if (row === this.activeRow) this.open(null);
+                this.emit("row-deleted", row.recording);
             });
-
             return row;
         });
+        // A file can go while its row is open
+        model.connect("items-changed", () => {
+            if (this.activeRow && !this.activeRow.get_parent()) this.open(null);
+        });
 
-        this.list.connect("row-activated", this.rowActivated.bind(this));
+        this.list.connect("row-activated", (_list: Gtk.ListBox, row: Row) =>
+            this.open(row.expanded ? null : row),
+        );
     }
 
-    private rowActivated(_list: Gtk.ListBox, row: Row): void {
-        if (
-            (row.editMode && row.expanded) ||
-            (this.activeRow &&
-                this.activeRow.editMode &&
-                this.activeRow.expanded)
+    public setCompact(compact: boolean): void {
+        this.isCompact = compact;
+        this.player.isCompact = compact;
+        for (
+            let row = this.list.get_first_child();
+            row;
+            row = row.get_next_sibling()
         )
-            return;
-
-        if (this.activeRow && this.activeRow !== row) {
-            this.activeRow.expanded = false;
-            this.isolateAt(this.activeRow.get_index(), false);
-        }
-        row.expanded = !row.expanded;
-        this.isolateAt(row.get_index(), row.expanded);
-
-        this.activeRow = row;
+            if (row instanceof Row) row.setCompact(compact);
     }
 
-    private isolateAt(index: number, expanded: boolean): void {
-        const before = this.list.get_row_at_index(index - 1);
-        const current = this.list.get_row_at_index(index);
-        const after = this.list.get_row_at_index(index + 1);
+    /** What can be done with the open row, by the prefix of the actions. */
+    public get actionGroups(): Record<string, Gio.ActionGroup | null> {
+        return {
+            recording: this.activeRow?.actions ?? null,
+            player: this.activeRow ? this.player.actions : null,
+        };
+    }
 
-        if (expanded) {
-            if (current) current.add_css_class("expanded");
-            if (before) before.add_css_class("expanded-before");
-            if (after) after.add_css_class("expanded-after");
-        } else {
-            if (current) current.remove_css_class("expanded");
-            if (before) before.remove_css_class("expanded-before");
-            if (after) after.remove_css_class("expanded-after");
-        }
+    /** Opens the row at the index, for a recording that was just made. */
+    public openAt(index: number): void {
+        const row = this.list.get_row_at_index(index);
+        if (row instanceof Row && !row.expanded) this.open(row);
+    }
+
+    /** Opens a row, and closes the one that was open. */
+    public open(row: Row | null): void {
+        if (this.activeRow) this.activeRow.setPlayer(null);
+        this.player.open(row?.recording ?? null);
+        this.player.menuActions = row?.actions;
+        row?.setPlayer(this.player);
+        this.activeRow = row;
+        // Space plays it, and does not close the row
+        if (row) this.player.focusPlay();
+        this.emit("opened");
     }
 }

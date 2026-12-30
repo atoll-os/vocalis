@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <template class="Gjs_RenameDialog" parent="AdwDialog">
+    <property name="title" translatable="yes">Rename</property>
+    <property name="content_width">400</property>
+    <property name="width_request">300</property>
+    <property name="height_request">120</property>
+    <child>
+      <object class="AdwBreakpoint">
+        <!-- Large text leaves no room for it between the buttons -->
+        <condition>max-width: 380sp</condition>
+        <setter object="header" property="show_title">False</setter>
+      </object>
+    </child>
+    <property name="child">
+      <object class="AdwToolbarView">
+        <style>
+          <class name="priel-touch"/>
+        </style>
+        <child type="top">
+          <object class="AdwHeaderBar" id="header">
+            <property name="show_start_title_buttons">False</property>
+            <property name="show_end_title_buttons">False</property>
+            <child type="start">
+              <object class="GtkButton">
+                <property name="label" translatable="yes">_Cancel</property>
+                <property name="use_underline">True</property>
+                <property name="action_name">window.close</property>
+              </object>
+            </child>
+            <child type="end">
+              <object class="GtkButton" id="saveButton">
+                <property name="use_underline">True</property>
+                <style>
+                  <class name="suggested-action"/>
+                </style>
+              </object>
+            </child>
+          </object>
+        </child>
+        <property name="content">
+          <object class="GtkBox">
+            <property name="orientation">vertical</property>
+            <property name="spacing">6</property>
+            <property name="margin_start">12</property>
+            <property name="margin_end">12</property>
+            <property name="margin_top">12</property>
+            <property name="margin_bottom">24</property>
+            <child>
+              <object class="GtkListBox">
+                <property name="selection_mode">none</property>
+                <style>
+                  <class name="boxed-list"/>
+                </style>
+                <child>
+                  <object class="AdwEntryRow" id="entry">
+                    <property name="title" translatable="yes">Name</property>
+                  </object>
+                </child>
+              </object>
+            </child>
+            <child>
+              <object class="GtkLabel" id="error">
+                <property name="visible">False</property>
+                <property name="wrap">True</property>
+                <property name="xalign">0</property>
+                <property name="margin_start">12</property>
+                <property name="margin_end">12</property>
+                <style>
+                  <class name="error"/>
+                  <class name="caption"/>
+                </style>
+              </object>
+            </child>
+          </object>
+        </property>
+      </object>
+    </property>
+  </template>
+</interface>

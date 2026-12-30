@@ -39,7 +39,7 @@ endif
 gsettings_conf = configuration_data()
 gsettings_conf.set('app-id', application_id)
 gsettings_conf.set('gettext-package', gettext_package)
-configure_file(
+gschema = configure_file(
   input: 'app.drey.Vocalis.gschema.xml.in',
   output: '@0@.gschema.xml'.format(application_id),
   configuration: gsettings_conf,
