@@ -30,6 +30,11 @@
       <summary>Available channels</summary>
       <description>Maps available channels. If there is not no mapping set, stereo channel will be used by default.</description>
     </key>
+    <key name="microphone" type="s">
+      <default>''</default>
+      <summary>Microphone to record with</summary>
+      <description>The name of the source at the sound server. Empty for the one the system has chosen, which is also taken while the chosen one is not connected.</description>
+    </key>
   </schema>
 </schemalist>
 
